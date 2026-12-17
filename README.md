@@ -21,7 +21,12 @@ Copy the folders into your skills:
 cp -r india-day-trader-skill/india-* ~/.claude/skills/
 ```
 
-Or project-local: copy them into your repo's `.claude/skills/`. Or as a plugin
+Or just open a Claude Code session in this repo: copies of all eleven already
+sit in `.claude/skills/`, so `/india-scanner`, `/india-news` and the rest load
+as commands on their own. The root folders are the source; after editing one,
+run `scripts/sync-skills.sh` (a test fails if the copies drift).
+
+Or project-local elsewhere: copy them into your repo's `.claude/skills/`. Or as a plugin
 from a local clone: `/plugin marketplace add ./india-day-trader-skill`, then
 `/plugin install india-day-trader-skill@india-day-trader-skill`.
 
@@ -228,6 +233,8 @@ india-alerts/      SKILL.md, alerts.py, alerts.example.json
 india-analyst/     SKILL.md, results.py, metrics.example.json
 india-insiders/    SKILL.md, insiders.py
 tests/             unittest suite + offline fixtures
+.claude/skills/    copies of the eleven, loaded as /commands in this repo
+scripts/           sync-skills.sh refreshes those copies
 ```
 
 MIT. Original pack by [Jake Schincariol](https://opusjake.ai); India port by

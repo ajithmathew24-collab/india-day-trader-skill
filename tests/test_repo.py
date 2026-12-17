@@ -125,5 +125,20 @@ class Repo(unittest.TestCase):
         self.assertIs(cfg.get("allow_options", False), False)
 
 
+    def test_project_skills_match_the_root_folders(self):
+        """.claude/skills/ holds copies so /india-* commands load in any session in this repo.
+        Run scripts/sync-skills.sh after editing a root skill folder."""
+        base = os.path.join(ROOT, ".claude", "skills")
+        self.assertEqual(sorted(os.listdir(base)), sorted(SKILLS))
+        for s in SKILLS:
+            src = sorted(f for f in os.listdir(os.path.join(ROOT, s)) if not f.endswith(".pyc")
+                         and os.path.isfile(os.path.join(ROOT, s, f)))
+            dst = sorted(f for f in os.listdir(os.path.join(base, s)) if not f.endswith(".pyc")
+                         and os.path.isfile(os.path.join(base, s, f)))
+            self.assertEqual(src, dst, "%s: run scripts/sync-skills.sh" % s)
+            for f in src:
+                with open(os.path.join(ROOT, s, f), "rb") as a, open(os.path.join(base, s, f), "rb") as b:
+                    self.assertEqual(a.read(), b.read(), "%s/%s differs: run scripts/sync-skills.sh" % (s, f))
+
 if __name__ == "__main__":
     unittest.main()
